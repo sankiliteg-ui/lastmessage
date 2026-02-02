@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Annu - Maan Ja Na!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --accent: #ffb703;
+            --dark: #590d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #fff0f3, #ffb3c1);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+        }
+
+        /* Floating Background Decorations */
+        .floating-emoji {
+            position: fixed;
+            font-size: 1.5rem;
+            animation: float 6s infinite ease-in-out;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(20deg); }
+        }
+
+        /* The Main Container - Mobile Optimized */
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            width: 90%;
+            max-width: 380px;
+            border: 4px solid var(--primary);
+            position: relative;
+            margin: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark);
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+
+        .status-box {
+            background: #fff0f3;
+            padding: 12px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+            border: 1px dashed var(--primary);
+        }
+
+        /* Responsive Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%; /* Full width for easy tapping on mobile */
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.3);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .btn:active {
+            transform: scale(0.95); /* Visual feedback for touch */
+        }
+
+        .hidden { display: none; }
+
+        /* The Final Letter Design */
+        #finalLetter {
+            text-align: left;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .desi-text {
+            color: var(--dark);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .signature {
+            margin-top: 20px;
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-emoji" style="top: 5%; left: 5%;">🙏</div>
+    <div class="floating-emoji" style="top: 15%; right: 10%;">😤</div>
+    <div class="floating-emoji" style="bottom: 10%; left: 10%;">🍔</div>
+    <div class="floating-emoji" style="bottom: 5%; right: 5%;">💖</div>
+
+    <div class="container">
+        <div id="stage1">
+            <h1>Oye Annu!</h1>
+            <p class="status-box">1 New Message from your "Nalayak" Friend 📩</p>
+            <button class="btn" onclick="nextStage(1)">Open Karo Ji</button>
+        </div>
+
+        <div id="stage2" class="hidden">
+            <h3>Wait! Wait!</h3>
+            <p>Are you sure you want to read this? Heart attack aa sakta hai logic dekh ke...</p>
+            <button class="btn" onclick="nextStage(2)">Haan Baba, Open Kar!</button>
+        </div>
+
+        <div id="stage3" class="hidden">
+            <h3>Bas Ek Aur...</h3>
+            <p>Maafi mangne ka tarika thoda "Advance" hai. Last click!</p>
+            <button class="btn" onclick="nextStage(3)">Final Unlock 🔓</button>
+        </div>
+
+        <div id="finalLetter" class="hidden">
+            <h1>Annu, My Bestie! 🌸</h1>
+            <div class="desi-text">
+                <p>Abey yaar, gussa thoda kam kar le! 😤</p>
+                <p><b>Mai itna bura hu kya jo tune block hi kar diya hai?</b> Maan ja na ab! 🥺</p>
+                <p>Dekh, friendship me aisi chhoti-moti galtiyan toh hoti rehti hain, par block karna is "Violent behavior" haan! 😂</p>
+                <p><b>The Deal:</b> Forgive me and get a 🍕 party. Don't forgive me and I will send this link to your relatives (Just kidding, please don't kill me). 😉</p>
+                <p>Sorry na! Dil pe mat le, kidney pe le aur filter karke thook de! 😂</p>
+            </div>
+            <div class="signature">- Your Idiot Friend</div>
+        </div>
+    </div>
+
+    <script>
+        function nextStage(current) {
+            const currentDiv = document.getElementById('stage' + current);
+            currentDiv.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentDiv.classList.add('hidden');
+                if (current < 3) {
+                    const nextDiv = document.getElementById('stage' + (current + 1));
+                    nextDiv.classList.remove('hidden');
+                } else {
+                    const finalDiv = document.getElementById('finalLetter');
+                    finalDiv.classList.remove('hidden');
+                    document.body.style.transition = "background 1s";
+                    document.body.style.background = "#ffccd5";
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>
